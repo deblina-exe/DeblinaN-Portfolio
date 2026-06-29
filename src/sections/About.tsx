@@ -16,7 +16,7 @@ export default function About() {
                 whileInView="visible"
                 viewport={viewport}
             >
-                {PROFILE.short} is a {PROFILE.title.toLowerCase()} who builds systems the
+                {PROFILE.short} is a {PROFILE.title} who builds systems the
                 way an architect designs space — deliberate, balanced, and made to last.
                 Three years deep, the work has been less about volume and more about
                 intent: shipping things that feel inevitable.
