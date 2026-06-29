@@ -1,0 +1,152 @@
+/**
+ * Central content store for the portfolio.
+ * Every editable value (companies, links, copy) lives here so future
+ * updates never require touching component logic.
+ */
+
+export const PROFILE = {
+    name: "Deblina Nandy",
+    short: "Deblina",
+    age: 23,
+    title: "Software Development Engineer II",
+    profession: "Full Stack Developer",
+    experience: "3+ Years",
+    tagline: "I engineer experiences, not just code.",
+};
+
+export const NAV_ITEMS = [
+    { id: "hero", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "personality", label: "Ethos" },
+    { id: "skills", label: "Skills" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "education", label: "Education" },
+    { id: "certifications", label: "Credentials" },
+    { id: "achievements", label: "Wins" },
+    { id: "contact", label: "Contact" },
+];
+
+export const HERO_LINES = ["Software.", "Logic.", "Elegance."];
+
+export const ABOUT_FACTS = [
+    { label: "Name", value: "Deblina Nandy" },
+    { label: "Age", value: "23" },
+    { label: "Role", value: "Software Development Engineer II" },
+    { label: "Profession", value: "Full Stack Developer" },
+    { label: "Experience", value: "3+ Years" },
+    { label: "Focus", value: "Scalable, elegant systems" },
+];
+
+export const PERSONALITY_QUOTES = [
+    "I believe honesty and kindness can coexist.",
+    "I value clarity more than unnecessary complexity.",
+    "I speak when conversations are meaningful.",
+    "I don't fit into the labels of introvert or extrovert.",
+    "I choose authenticity over attention.",
+    "I value respect more than admiration.",
+    "I believe confidence doesn't need to be loud.",
+    "I don't chase validation. I build value.",
+    "I prefer meaningful conversations over crowded rooms.",
+    "My work speaks before I do.",
+];
+
+export const SKILLS = [
+    { name: "React", level: 0.95 },
+    { name: "TypeScript", level: 0.9 },
+    { name: "Node.js", level: 0.88 },
+    { name: "Next.js", level: 0.85 },
+    { name: "Python", level: 0.8 },
+    { name: "AWS", level: 0.78 },
+    { name: "GraphQL", level: 0.75 },
+    { name: "PostgreSQL", level: 0.82 },
+    { name: "Docker", level: 0.76 },
+    { name: "System Design", level: 0.84 },
+    { name: "UI / UX", level: 0.8 },
+    { name: "CI / CD", level: 0.72 },
+];
+
+export const EXPERIENCE = [
+    {
+        role: "Software Development Engineer II",
+        company: "Placeholder Company",
+        period: "Present",
+        duration: "3+ Years",
+        points: [
+            "Architecting scalable full-stack systems end to end.",
+            "Leading interface engineering with a focus on performance.",
+            "Mentoring engineers and shaping technical direction.",
+        ],
+    },
+    {
+        role: "Software Development Engineer",
+        company: "Placeholder Company",
+        period: "Earlier",
+        duration: "—",
+        points: [
+            "Built reusable component libraries and services.",
+            "Owned features from design to production deployment.",
+        ],
+    },
+];
+
+export const PROJECTS = [
+    {
+        title: "Project Alpha",
+        description:
+            "A premium full-stack platform crafted for scale, speed and seamless experience.",
+        stack: ["React", "Node.js", "PostgreSQL"],
+        github: "#",
+        demo: "#",
+    },
+    {
+        title: "Project Vega",
+        description:
+            "Real-time analytics dashboard with refined motion and data-dense clarity.",
+        stack: ["Next.js", "GraphQL", "AWS"],
+        github: "#",
+        demo: "#",
+    },
+    {
+        title: "Project Nova",
+        description:
+            "Design-system-driven product engineered for accessibility and elegance.",
+        stack: ["TypeScript", "Vite", "Docker"],
+        github: "#",
+        demo: "#",
+    },
+];
+
+export const EDUCATION = [
+    {
+        degree: "Master of Computer Applications",
+        school: "Sastra University",
+        period: "MCA",
+    },
+    {
+        degree: "Bachelor of Science — Computer Science",
+        school: "University of Calcutta",
+        period: "B.Sc",
+    },
+];
+
+export const CERTIFICATIONS = [
+    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
+    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
+    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
+];
+
+export const ACHIEVEMENTS = [
+    { title: "Achievement Placeholder", detail: "Recognition or award." },
+    { title: "Achievement Placeholder", detail: "Recognition or award." },
+    { title: "Achievement Placeholder", detail: "Recognition or award." },
+];
+
+export const CONTACTS = [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/deblina-nandy-26a623221", icon: "linkedin" },
+    { label: "GitHub", href: "https://github.com/deblina-exe", icon: "github" },
+    { label: "Instagram", href: "https://www.instagram.com/shadesofdeblina", icon: "instagram" },
+    { label: "Email", href: "mailto:deblinanandy2003@gmail.com", icon: "mail" },
+];
+
+export const RESUME_URL = "#";

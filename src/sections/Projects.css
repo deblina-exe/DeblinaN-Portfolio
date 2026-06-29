@@ -1,0 +1,56 @@
+.project-card {
+    padding: 1.4rem;
+    transition: transform 0.2s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.project-card:hover {
+    box-shadow: 0 0 40px rgba(28, 138, 94, 0.4);
+}
+
+.project-thumb {
+    height: 150px;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--green-bottle), var(--green-emerald));
+    border: 1px solid var(--glass-border);
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.stack span {
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    color: var(--green-soft);
+}
+
+.project-links {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.project-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--white);
+    transition: color 0.3s;
+}
+
+.project-links a:hover {
+    color: var(--green-soft);
+}

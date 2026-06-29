@@ -1,0 +1,178 @@
+/* ============================================================
+   Deblina Nandy — Portfolio Design System
+   Bottle green · deep emerald · frosted glass · luxury minimal
+   ============================================================ */
+
+:root {
+    /* Palette */
+    --bg-0: #04130d;
+    --bg-1: #06170f;
+    --green-bottle: #0b3d2e;
+    --green-emerald: #0f5a3f;
+    --green-glow: #1c8a5e;
+    --green-soft: #7fdcb1;
+    --white: #f3f7f4;
+    --muted: #9bb3a8;
+    --gold: #d4b483;
+
+    /* Glass */
+    --glass-bg: rgba(18, 50, 38, 0.32);
+    --glass-border: rgba(127, 220, 177, 0.16);
+    --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    /* Type */
+    --font-display: "Sora", system-ui, sans-serif;
+    --font-head: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+
+    /* Layout */
+    --maxw: 1180px;
+    --radius: 22px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+}
+
+/* Hide scrollbar in WebKit browsers while keeping scroll enabled */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-0);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+@media (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+}
+
+::selection {
+    background: var(--green-glow);
+    color: var(--bg-0);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+.app {
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    position: relative;
+    padding: 7rem 1.5rem;
+    max-width: var(--maxw);
+    margin: 0 auto;
+}
+
+/* Section heading */
+.eyebrow {
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--green-soft);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-bottom: 3rem;
+    background: linear-gradient(120deg, #fff, var(--green-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Glass card */
+.glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Buttons */
+.btn {
+    position: relative;
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    padding: 0.95rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(135deg, var(--green-bottle), var(--green-emerald));
+    color: var(--white);
+    cursor: none;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(28, 138, 94, 0.25);
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+/* Background layers should never block scroll/clicks */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    section {
+        padding: 5rem 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

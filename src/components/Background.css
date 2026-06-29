@@ -1,0 +1,41 @@
+.bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.bg-gradient {
+    position: absolute;
+    inset: -25%;
+    background:
+        radial-gradient(40% 40% at 20% 25%, rgba(15, 90, 63, 0.55), transparent),
+        radial-gradient(45% 45% at 80% 70%, rgba(11, 61, 46, 0.6), transparent),
+        radial-gradient(30% 30% at 60% 20%, rgba(28, 138, 94, 0.25), transparent);
+    filter: blur(40px);
+    animation: morph 22s ease-in-out infinite alternate;
+}
+
+@keyframes morph {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(4%, -4%) scale(1.15);
+    }
+
+    100% {
+        transform: translate(-4%, 5%) scale(1.05);
+    }
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(127, 220, 177, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127, 220, 177, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at 50% 40%, black, transparent 75%);
+}

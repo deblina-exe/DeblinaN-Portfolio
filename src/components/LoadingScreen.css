@@ -1,0 +1,24 @@
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    background: radial-gradient(circle at 50% 50%, var(--bg-1), var(--bg-0));
+}
+
+.loader-mark {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 24px rgba(28, 138, 94, 0.6));
+}
+
+.loader-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--green-soft);
+}

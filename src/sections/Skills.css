@@ -1,0 +1,41 @@
+.orb-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.orb {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    color: var(--white);
+    cursor: none;
+    padding: 0.5rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.orb:nth-child(odd) {
+    animation-duration: 7s;
+}
+
+.orb:nth-child(3n) {
+    animation-duration: 8s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-14px);
+    }
+}

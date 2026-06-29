@@ -1,0 +1,110 @@
+.nav-trigger {
+    position: fixed;
+    top: 1.6rem;
+    right: 1.6rem;
+    z-index: 1000;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 50%;
+    cursor: none;
+}
+
+.nav-trigger .bar {
+    width: 22px;
+    height: 2px;
+    background: var(--green-soft);
+    transition: all 0.35s ease;
+}
+
+.bar.x1 {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.bar.x2 {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+.nav-rail {
+    position: fixed;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rail-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    cursor: none;
+    transition: all 0.3s ease;
+}
+
+.rail-dot.active {
+    background: var(--green-glow);
+    box-shadow: 0 0 14px var(--green-glow);
+    transform: scale(1.4);
+}
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    background: linear-gradient(160deg, rgba(4, 19, 13, 0.96), rgba(11, 61, 46, 0.96));
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-overlay ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nav-overlay li button {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgba(243, 247, 244, 0.78);
+    background: none;
+    border: none;
+    cursor: none;
+    padding: 0.55rem 0;
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.nav-overlay li button:hover {
+    color: var(--green-soft);
+    transform: translateX(12px);
+}
+
+.nav-overlay .idx {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-family: var(--font-head);
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+    .nav-rail {
+        display: none;
+    }
+}
