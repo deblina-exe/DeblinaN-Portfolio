@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import CursorGlow from "./components/CursorGlow";
 import Background from "./components/Background";
@@ -21,9 +21,16 @@ const Footer = lazy(() => import("./sections/Footer"));
 export default function App() {
   const [loaded, setLoaded] = useState(false);
 
+  // Start at the top on every load so the hero parallax measures from 0,
+  // preventing the initial off-center offset that snapped on first scroll.
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
-      <LoadingScreen onDone={() => setLoaded(true)} />
+      <LoadingScreen onDone={() => { setLoaded(true); window.scrollTo(0, 0); }} />
       <CursorGlow />
       <Background />
       <Navigation />

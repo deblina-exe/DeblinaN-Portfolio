@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { HERO_LINES, PROFILE } from "../constants/data";
 import TypingText from "../components/TypingText";
 import MagneticButton from "../components/MagneticButton";
@@ -7,12 +8,18 @@ import "./Hero.css";
 
 /** Landing: large reveal typography, slow name reveal, animated CTA. */
 export default function Hero() {
-    const { scrollYProgress } = useScroll();
-    const y = useTransform(scrollYProgress, [0, 0.2], [0, 120]);
-    const opacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
+    const ref = useRef<HTMLElement>(null);
+    // Track the hero's own scroll so parallax always begins at 0 even before
+    // lazy sections mount and make the page scrollable.
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ["start start", "end start"],
+    });
+    const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+    const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
 
     return (
-        <section id="hero" className="hero">
+        <section id="hero" className="hero" ref={ref}>
             <motion.div className="hero-inner" style={{ y, opacity }}>
                 <motion.span
                     className="eyebrow"
