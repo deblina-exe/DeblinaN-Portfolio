@@ -69,9 +69,9 @@ export const SKILLS = [
 export const EXPERIENCE = [
     {
         role: "Software Development Engineer II",
-        company: "Placeholder Company",
-        period: "Present",
-        duration: "3+ Years",
+        company: "Bayer",
+        period: "2026 – Present",
+        duration: "Present",
         points: [
             "Architecting scalable full-stack systems end to end.",
             "Leading interface engineering with a focus on performance.",
@@ -79,13 +79,18 @@ export const EXPERIENCE = [
         ],
     },
     {
-        role: "Software Development Engineer",
-        company: "Placeholder Company",
-        period: "Earlier",
-        duration: "—",
+        role: "Asst. System Engineer",
+        company: "Tata Consultancy Services",
+        period: "2023 – 2025",
+        duration: "2 Years",
         points: [
-            "Built reusable component libraries and services.",
-            "Owned features from design to production deployment.",
+            "Contributed to the design, development, and enhancement of enterprise insurance applications across Health, Motor, Fire, and Marine lines of business.",
+            "Implemented system enhancements including new field incorporations, premium calculation modules, policy issuance workflows, and commission structure revisions.",
+            "Worked on customer and surveyor portals, improving UX with new functionality, fixing validation logic, and ensuring regulatory compliance.",
+            "Developed error logging and exception handling frameworks for reliable monitoring and faster resolution of production issues.",
+            "Enhanced security through request-response encryption, login validation improvements, and role-based access controls.",
+            "Optimized performance in large-scale data uploads and complex policy processing workflows.",
+            "Collaborated with cross-functional teams for seamless integration of policy documents, rate revisions, and digital renewal processes.",
         ],
     },
 ];
@@ -121,12 +126,12 @@ export const EDUCATION = [
     {
         degree: "Master of Computer Applications",
         school: "Sastra University",
-        period: "MCA",
+        period: "MCA · 2024 – 2026",
     },
     {
         degree: "Bachelor of Science — Computer Science",
         school: "University of Calcutta",
-        period: "B.Sc",
+        period: "B.Sc · 2020 – 2023",
     },
 ];
 
