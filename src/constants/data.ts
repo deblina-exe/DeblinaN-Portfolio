@@ -92,28 +92,28 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
     {
-        title: "Project Alpha",
+        title: "Incorvia Finance",
         description:
-            "A premium full-stack platform crafted for scale, speed and seamless experience.",
-        stack: ["React", "Node.js", "PostgreSQL"],
+            "A premium full-stack finance platform crafted for scale, speed and seamless experience.",
+        stack: ["React", "Node.js", "PostgreSQL", "Python Flask"],
         github: "#",
-        demo: "#",
+        demo: "https://incorviafinance.com/",
     },
     {
-        title: "Project Vega",
+        title: "Naiyo24 Pvt. Ltd.",
         description:
-            "Real-time analytics dashboard with refined motion and data-dense clarity.",
-        stack: ["Next.js", "GraphQL", "AWS"],
+            "Full-stack product engineered for performance, clarity and refined motion.",
+        stack: ["React", "Node.js", "PostgreSQL", "Python Flask"],
         github: "#",
-        demo: "#",
+        demo: "https://naiyo24.com/",
     },
     {
-        title: "Project Nova",
+        title: "V-Wings",
         description:
-            "Design-system-driven product engineered for accessibility and elegance.",
-        stack: ["TypeScript", "Vite", "Docker"],
+            "Scalable platform built end to end with a focus on speed and elegance.",
+        stack: ["React", "Node.js", "PostgreSQL", "Python FastAPI"],
         github: "#",
-        demo: "#",
+        demo: "https://vwings247.com/",
     },
 ];
 
@@ -131,15 +131,52 @@ export const EDUCATION = [
 ];
 
 export const CERTIFICATIONS = [
-    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
-    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
-    { title: "Certification Placeholder", issuer: "Issuer", year: "20XX" },
+    {
+        title: "AI, Data Science & Machine Learning using Python",
+        issuer: "Ardent Computech Pvt. Ltd.",
+        year: "Certification",
+    },
+    {
+        title: "Application Security – Vulnerability Assessment",
+        issuer: "NASSCOM FutureSkills · MeitY",
+        year: "Certification",
+    },
+    {
+        title: "'O' Level (IT)",
+        issuer: "National Institute of Electronics & Information Technology",
+        year: "Certification",
+    },
+    {
+        title: "SDLC Overview (Software Development Life Cycle)",
+        issuer: "Professional Enhancement",
+        year: "Course",
+    },
+    {
+        title: "Cyber Security Awareness Training",
+        issuer: "Professional Enhancement",
+        year: "2025",
+    },
+    {
+        title: "Introduction to OpenAI & ChatGPT API for Developers",
+        issuer: "Udemy",
+        year: "Course",
+    },
+    {
+        title: "Prompt Engineering for AI Bootcamp",
+        issuer: "Udemy",
+        year: "2024",
+    },
+    {
+        title: "Using ChatGPT & Generative AI for Content Creation",
+        issuer: "Udemy",
+        year: "Course",
+    },
 ];
 
 export const ACHIEVEMENTS = [
-    { title: "Achievement Placeholder", detail: "Recognition or award." },
-    { title: "Achievement Placeholder", detail: "Recognition or award." },
-    { title: "Achievement Placeholder", detail: "Recognition or award." },
+    { title: "On the SPOT Award", detail: "Awarded at TCS · 2024 & 2025." },
+    { title: "Special Initiative Award", detail: "Awarded at TCS · 2024." },
+    { title: "Xcelerate Warrior Award", detail: "Awarded at TCS · 2024." },
 ];
 
 export const CONTACTS = [

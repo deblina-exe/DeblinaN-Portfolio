@@ -43,8 +43,8 @@ export default function Projects() {
                             {p.stack.map((s) => <span key={s}>{s}</span>)}
                         </div>
                         <div className="project-links">
-                            <a href={p.github} aria-label="GitHub"><FiGithub /> Code</a>
-                            <a href={p.demo} aria-label="Live demo"><FiExternalLink /> Live</a>
+                            <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /> Code</a>
+                            <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label="Live demo"><FiExternalLink /> Live</a>
                         </div>
                     </motion.div>
                 ))}
