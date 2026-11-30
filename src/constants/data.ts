@@ -198,11 +198,13 @@ export const ACHIEVEMENTS = [
     { title: "Xcelerate Warrior Award", detail: "Awarded at TCS · 2024." },
 ];
 
+export const EMAIL = "deblinanandy2003@gmail.com";
+
 export const CONTACTS = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/deblina-nandy-26a623221", icon: "linkedin" },
     { label: "GitHub", href: "https://github.com/deblina-exe", icon: "github" },
     { label: "Instagram", href: "https://www.instagram.com/shadesofdeblina", icon: "instagram" },
-    { label: "Email", href: "mailto:deblinanandy2003@gmail.com", icon: "mail" },
+    { label: "Email", href: `mailto:${EMAIL}`, icon: "mail" },
 ];
 
 /** Path to the résumé PDF in /public (e.g. "/resume.pdf"). The download button is hidden while empty. */

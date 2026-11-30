@@ -1,22 +1,20 @@
-import { lazy, Suspense, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import CursorGlow from "./components/CursorGlow";
 import Background from "./components/Background";
 import Navigation from "./components/Navigation";
 import LoadingScreen from "./components/LoadingScreen";
 import Hero from "./sections/Hero";
-
-// Code-split below-the-fold sections to keep first paint light.
-const About = lazy(() => import("./sections/About"));
-const Personality = lazy(() => import("./sections/Personality"));
-const Skills = lazy(() => import("./sections/Skills"));
-const Experience = lazy(() => import("./sections/Experience"));
-const Projects = lazy(() => import("./sections/Projects"));
-const Education = lazy(() => import("./sections/Education"));
-const Certifications = lazy(() => import("./sections/Certifications"));
-const Achievements = lazy(() => import("./sections/Achievements"));
-const Contact = lazy(() => import("./sections/Contact"));
-const Footer = lazy(() => import("./sections/Footer"));
+import About from "./sections/About";
+import Personality from "./sections/Personality";
+import Skills from "./sections/Skills";
+import Experience from "./sections/Experience";
+import Projects from "./sections/Projects";
+import Education from "./sections/Education";
+import Certifications from "./sections/Certifications";
+import Achievements from "./sections/Achievements";
+import Contact from "./sections/Contact";
+import Footer from "./sections/Footer";
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -41,19 +39,17 @@ export default function App() {
         animate={{ opacity: loaded ? 1 : 0 }}
         transition={{ duration: 1 }}
       >
-        <Hero />
-        <Suspense fallback={null}>
-          <About />
-          <Personality />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Education />
-          <Certifications />
-          <Achievements />
-          <Contact />
-          <Footer />
-        </Suspense>
+        <Hero ready={loaded} />
+        <About />
+        <Personality />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Certifications />
+        <Achievements />
+        <Contact />
+        <Footer />
       </motion.main>
     </MotionConfig>
   );

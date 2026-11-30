@@ -5,8 +5,8 @@ export function useActiveSection(ids: string[]) {
     const [active, setActive] = useState(ids[0]);
 
     useEffect(() => {
-        // Scroll-based detection works even though sections are lazy-loaded
-        // and may not exist in the DOM when the observer would attach.
+        // The active section is the last one whose top has passed 40% of the
+        // way down the screen.
         const update = () => {
             const marker = window.scrollY + window.innerHeight * 0.4;
             let current = ids[0];

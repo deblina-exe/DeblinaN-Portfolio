@@ -5,8 +5,11 @@
     left: 0;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
+    /* Above everything, including the loading screen (10000) */
+    z-index: 10001;
+    /* Centre on the pointer. Uses `translate` rather than `transform`, which
+       Framer Motion overwrites when it scales the glow on hover. */
+    translate: -50% -50%;
 }
 
 .cursor-dot {

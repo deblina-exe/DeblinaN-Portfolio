@@ -15,7 +15,7 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
     // Run the timer once. Reading onDone through an Effect Event means a new
     // onDone from a re-rendering parent can't restart it and fire it twice.
     useEffect(() => {
-        const t = setTimeout(() => finish(), 2200);
+        const t = setTimeout(() => finish(), 1000);
         return () => clearTimeout(t);
     }, []);
 
@@ -37,14 +37,14 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
                             strokeWidth="1.2"
                             initial={{ pathLength: 0, opacity: 0 }}
                             animate={{ pathLength: 1, opacity: 1 }}
-                            transition={{ duration: 1.6, ease: "easeInOut" }}
+                            transition={{ duration: 0.9, ease: "easeInOut" }}
                         />
                     </svg>
                     <motion.span
                         className="loader-name"
                         initial={{ opacity: 0, letterSpacing: "0.6em" }}
                         animate={{ opacity: 1, letterSpacing: "0.3em" }}
-                        transition={{ duration: 1.4 }}
+                        transition={{ duration: 0.9 }}
                     >
                         {PROFILE.short.toUpperCase()}
                     </motion.span>
