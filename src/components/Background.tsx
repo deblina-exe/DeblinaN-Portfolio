@@ -12,6 +12,7 @@ export default function Background() {
     useEffect(() => {
         const canvas = canvasRef.current!;
         const ctx = canvas.getContext("2d")!;
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let raf = 0;
         let w = (canvas.width = window.innerWidth);
         let h = (canvas.height = window.innerHeight);
@@ -27,8 +28,17 @@ export default function Background() {
         }));
 
         const resize = () => {
+            // Scale positions with the viewport so dots stay spread across it
+            // instead of being stranded off-canvas when the window shrinks.
+            const sx = window.innerWidth / w;
+            const sy = window.innerHeight / h;
             w = canvas.width = window.innerWidth;
             h = canvas.height = window.innerHeight;
+            for (const d of dots) {
+                d.x *= sx;
+                d.y *= sy;
+            }
+            if (still) draw();
         };
         const onMove = (e: MouseEvent) => {
             mouse.x = e.clientX;
@@ -38,10 +48,20 @@ export default function Background() {
         const draw = () => {
             ctx.clearRect(0, 0, w, h);
             dots.forEach((d, i) => {
-                d.x += d.vx + (mouse.x - w / 2) * 0.00002;
-                d.y += d.vy + (mouse.y - h / 2) * 0.00002;
-                if (d.x < 0 || d.x > w) d.vx *= -1;
-                if (d.y < 0 || d.y > h) d.vy *= -1;
+                if (!still) {
+                    d.x += d.vx + (mouse.x - w / 2) * 0.00002;
+                    d.y += d.vy + (mouse.y - h / 2) * 0.00002;
+                    // Bounce off the edges, clamping so the cursor drift can't
+                    // carry slow dots out of view.
+                    if (d.x < 0 || d.x > w) {
+                        d.vx *= -1;
+                        d.x = Math.min(Math.max(d.x, 0), w);
+                    }
+                    if (d.y < 0 || d.y > h) {
+                        d.vy *= -1;
+                        d.y = Math.min(Math.max(d.y, 0), h);
+                    }
+                }
                 ctx.beginPath();
                 ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
                 ctx.fillStyle = "rgba(127,220,177,0.6)";
@@ -58,7 +78,8 @@ export default function Background() {
                     }
                 }
             });
-            raf = requestAnimationFrame(draw);
+            // With reduced motion, draw one static frame (redrawn on resize).
+            if (!still) raf = requestAnimationFrame(draw);
         };
 
         draw();

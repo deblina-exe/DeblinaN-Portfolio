@@ -10,7 +10,8 @@ interface Props {
 export default function TypingText({ text, className = "", delay = 0 }: Props) {
     const chars = Array.from(text);
     return (
-        <span className={className} aria-label={text}>
+        <span className={className}>
+            <span className="sr-only">{text}</span>
             {chars.map((c, i) => (
                 <motion.span
                     key={i}

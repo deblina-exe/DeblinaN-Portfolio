@@ -18,7 +18,9 @@ export default function Experience() {
                 {EXPERIENCE.map((e) => (
                     <motion.div key={e.role + e.period} className="timeline-item" variants={fadeUp}>
                         <div className="glass card">
-                            <div className="card-label gold">{e.period} · {e.duration}</div>
+                            <div className="card-label gold">
+                                {e.duration ? `${e.period} · ${e.duration}` : e.period}
+                            </div>
                             <div className="card-value">{e.role}</div>
                             <p className="muted" style={{ marginBottom: "0.8rem" }}>{e.company}</p>
                             <ul style={{ paddingLeft: "1.1rem", color: "var(--muted)" }}>

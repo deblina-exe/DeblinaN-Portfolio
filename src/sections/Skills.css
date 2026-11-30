@@ -15,7 +15,6 @@
     font-family: var(--font-head);
     font-size: 0.85rem;
     color: var(--white);
-    cursor: none;
     padding: 0.5rem;
     animation: float 6s ease-in-out infinite;
 }
@@ -28,14 +27,16 @@
     animation-duration: 8s;
 }
 
+/* Uses `translate` rather than `transform` so it doesn't override the
+   scale that Framer Motion applies on entry and hover. */
 @keyframes float {
 
     0%,
     100% {
-        transform: translateY(0);
+        translate: 0 0;
     }
 
     50% {
-        transform: translateY(-14px);
+        translate: 0 -14px;
     }
 }

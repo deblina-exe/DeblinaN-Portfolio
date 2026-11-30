@@ -3,7 +3,7 @@ import SectionHeading from "../components/SectionHeading";
 import { ACHIEVEMENTS } from "../constants/data";
 import { fadeUp, stagger, viewport } from "../animations/variants";
 
-/** Achievement placeholder cards. */
+/** Achievement cards. */
 export default function Achievements() {
     return (
         <section id="achievements">
@@ -15,9 +15,9 @@ export default function Achievements() {
                 whileInView="visible"
                 viewport={viewport}
             >
-                {ACHIEVEMENTS.map((a, i) => (
+                {ACHIEVEMENTS.map((a) => (
                     <motion.div
-                        key={i}
+                        key={a.title}
                         className="glass card"
                         variants={fadeUp}
                         whileHover={{ y: -6 }}

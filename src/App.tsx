@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import CursorGlow from "./components/CursorGlow";
 import Background from "./components/Background";
 import Navigation from "./components/Navigation";
@@ -29,7 +29,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <LoadingScreen onDone={() => { setLoaded(true); window.scrollTo(0, 0); }} />
       <CursorGlow />
       <Background />
@@ -55,6 +55,6 @@ export default function App() {
           <Footer />
         </Suspense>
       </motion.main>
-    </>
+    </MotionConfig>
   );
 }

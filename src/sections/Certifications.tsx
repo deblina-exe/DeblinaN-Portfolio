@@ -3,7 +3,7 @@ import SectionHeading from "../components/SectionHeading";
 import { CERTIFICATIONS } from "../constants/data";
 import { fadeUp, stagger, viewport } from "../animations/variants";
 
-/** Certification placeholder cards. */
+/** Certification cards. */
 export default function Certifications() {
     return (
         <section id="certifications">
@@ -15,9 +15,9 @@ export default function Certifications() {
                 whileInView="visible"
                 viewport={viewport}
             >
-                {CERTIFICATIONS.map((c, i) => (
+                {CERTIFICATIONS.map((c) => (
                     <motion.div
-                        key={i}
+                        key={c.title}
                         className="glass card"
                         variants={fadeUp}
                         whileHover={{ y: -6 }}

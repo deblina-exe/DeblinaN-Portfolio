@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PROFILE } from "../constants/data";
 import "./LoadingScreen.css";
@@ -7,13 +7,17 @@ import "./LoadingScreen.css";
 export default function LoadingScreen({ onDone }: { onDone: () => void }) {
     const [show, setShow] = useState(true);
 
+    const finish = useEffectEvent(() => {
+        setShow(false);
+        onDone();
+    });
+
+    // Run the timer once. Reading onDone through an Effect Event means a new
+    // onDone from a re-rendering parent can't restart it and fire it twice.
     useEffect(() => {
-        const t = setTimeout(() => {
-            setShow(false);
-            onDone();
-        }, 2200);
+        const t = setTimeout(() => finish(), 2200);
         return () => clearTimeout(t);
-    }, [onDone]);
+    }, []);
 
     return (
         <AnimatePresence>

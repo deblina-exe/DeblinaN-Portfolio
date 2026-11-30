@@ -41,14 +41,14 @@ export default function Contact() {
                     </motion.a>
                 ))}
             </motion.div>
-            <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
-                <a href={RESUME_URL} download>
-                    <MagneticButton>
+            {RESUME_URL && (
+                <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
+                    <MagneticButton href={RESUME_URL} download>
                         <FiDownload style={{ verticalAlign: "-2px", marginRight: 8 }} />
                         Download Résumé
                     </MagneticButton>
-                </a>
-            </div>
+                </div>
+            )}
         </section>
     );
 }

@@ -30,11 +30,11 @@ export const NAV_ITEMS = [
 export const HERO_LINES = ["Software.", "Logic.", "Elegance."];
 
 export const ABOUT_FACTS = [
-    { label: "Name", value: "Deblina Nandy" },
-    { label: "Age", value: "23" },
-    { label: "Role", value: "Software Development Engineer II" },
-    { label: "Profession", value: "Full Stack Developer" },
-    { label: "Experience", value: "3+ Years" },
+    { label: "Name", value: PROFILE.name },
+    { label: "Age", value: String(PROFILE.age) },
+    { label: "Role", value: PROFILE.title },
+    { label: "Profession", value: PROFILE.profession },
+    { label: "Experience", value: PROFILE.experience },
     { label: "Focus", value: "Scalable, elegant systems" },
 ];
 
@@ -66,12 +66,20 @@ export const SKILLS = [
     { name: "CI / CD", level: 0.72 },
 ];
 
-export const EXPERIENCE = [
+interface Job {
+    role: string;
+    company: string;
+    period: string;
+    /** Shown after the period; leave out when the period already ends in "Present". */
+    duration?: string;
+    points: string[];
+}
+
+export const EXPERIENCE: Job[] = [
     {
         role: "Software Development Engineer II",
         company: "Bayer",
         period: "2026 – Present",
-        duration: "Present",
         points: [
             "Architecting scalable full-stack systems end to end.",
             "Leading interface engineering with a focus on performance.",
@@ -95,13 +103,21 @@ export const EXPERIENCE = [
     },
 ];
 
-export const PROJECTS = [
+interface Project {
+    title: string;
+    description: string;
+    stack: string[];
+    /** Public repository link; the "Code" link is hidden when left out. */
+    github?: string;
+    demo: string;
+}
+
+export const PROJECTS: Project[] = [
     {
         title: "Incorvia Finance",
         description:
             "A premium full-stack finance platform crafted for scale, speed and seamless experience.",
         stack: ["React", "Node.js", "PostgreSQL", "Python Flask"],
-        github: "#",
         demo: "https://incorviafinance.com/",
     },
     {
@@ -109,7 +125,6 @@ export const PROJECTS = [
         description:
             "Full-stack product engineered for performance, clarity and refined motion.",
         stack: ["React", "Node.js", "PostgreSQL", "Python Flask"],
-        github: "#",
         demo: "https://naiyo24.com/",
     },
     {
@@ -117,7 +132,6 @@ export const PROJECTS = [
         description:
             "Scalable platform built end to end with a focus on speed and elegance.",
         stack: ["React", "Node.js", "PostgreSQL", "Python FastAPI"],
-        github: "#",
         demo: "https://vwings247.com/",
     },
 ];
@@ -191,4 +205,5 @@ export const CONTACTS = [
     { label: "Email", href: "mailto:deblinanandy2003@gmail.com", icon: "mail" },
 ];
 
-export const RESUME_URL = "#";
+/** Path to the résumé PDF in /public (e.g. "/resume.pdf"). The download button is hidden while empty. */
+export const RESUME_URL = "";
