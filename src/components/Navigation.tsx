@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_ITEMS } from "../constants/data";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -11,27 +11,51 @@ const ids = NAV_ITEMS.map((n) => n.id);
 export default function Navigation() {
     const [open, setOpen] = useState(false);
     const active = useActiveSection(ids);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+
+    // While the menu is open the page behind it can't scroll or take focus,
+    // and Escape closes it.
+    useEffect(() => {
+        if (!open) return;
+        const main = document.querySelector("main");
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return;
+            setOpen(false);
+            triggerRef.current?.focus();
+        };
+        document.body.style.overflow = "hidden";
+        if (main) main.inert = true;
+        window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = "";
+            if (main) main.inert = false;
+            window.removeEventListener("keydown", onKey);
+        };
+    }, [open]);
 
     const go = (id: string) => {
-        scrollToSection(id);
         setOpen(false);
+        // Scroll on the next frame, once the scroll lock has been released.
+        requestAnimationFrame(() => scrollToSection(id));
     };
 
     return (
         <>
             <motion.button
+                ref={triggerRef}
                 className="nav-trigger glass magnetic"
                 onClick={() => setOpen((v) => !v)}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Menu"
+                aria-expanded={open}
             >
                 <span className={`bar ${open ? "x1" : ""}`} />
                 <span className={`bar ${open ? "x2" : ""}`} />
             </motion.button>
 
             {/* Side dot rail for quick context */}
-            <nav className="nav-rail">
+            <nav className="nav-rail" inert={open}>
                 {NAV_ITEMS.map((n) => (
                     <button
                         key={n.id}
@@ -60,7 +84,7 @@ export default function Navigation() {
                                     transition={{ delay: 0.15 + i * 0.06 }}
                                 >
                                     <button onClick={() => go(n.id)}>
-                                        <span className="idx">0{i + 1}</span>
+                                        <span className="idx">{String(i + 1).padStart(2, "0")}</span>
                                         {n.label}
                                     </button>
                                 </motion.li>

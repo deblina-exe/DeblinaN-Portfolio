@@ -58,14 +58,21 @@
     position: fixed;
     inset: 0;
     z-index: 990;
-    background: linear-gradient(160deg, rgba(4, 19, 13, 0.96), rgba(11, 61, 46, 0.96));
-    backdrop-filter: blur(20px);
+    /* Opaque with no backdrop-filter: blurring the whole screen while the
+       clip-path animates made the page flicker, especially on phones. */
+    background: linear-gradient(160deg, var(--bg-0), var(--green-bottle));
     display: flex;
-    align-items: center;
-    justify-content: center;
+    /* Scrollable for short screens (e.g. phones in landscape) */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
 }
 
 .nav-overlay ul {
+    /* Centres the list but, unlike align-items: center, keeps its top
+       reachable when it's taller than the screen */
+    margin: auto;
+    padding: 2rem 0;
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -96,6 +103,7 @@
     font-size: 0.72rem;
     color: var(--gold);
     font-family: var(--font-head);
+    font-variant-numeric: tabular-nums;
     letter-spacing: 0.15em;
     opacity: 0.7;
 }
