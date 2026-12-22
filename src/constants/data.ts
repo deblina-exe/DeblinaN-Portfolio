@@ -7,7 +7,6 @@
 export const PROFILE = {
     name: "Deblina Nandy",
     short: "Deblina",
-    age: 23,
     title: "Software Development Engineer II",
     profession: "Full Stack Developer",
     experience: "3+ Years",
@@ -17,7 +16,6 @@ export const PROFILE = {
 export const NAV_ITEMS = [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
-    { id: "personality", label: "Ethos" },
     { id: "skills", label: "Skills" },
     { id: "experience", label: "Experience" },
     { id: "projects", label: "Projects" },
@@ -31,39 +29,53 @@ export const HERO_LINES = ["Software.", "Logic.", "Elegance."];
 
 export const ABOUT_FACTS = [
     { label: "Name", value: PROFILE.name },
-    { label: "Age", value: String(PROFILE.age) },
     { label: "Role", value: PROFILE.title },
     { label: "Profession", value: PROFILE.profession },
     { label: "Experience", value: PROFILE.experience },
     { label: "Focus", value: "Scalable, elegant systems" },
 ];
 
-export const PERSONALITY_QUOTES = [
-    "I believe honesty and kindness can coexist.",
-    "I value clarity more than unnecessary complexity.",
-    "I speak when conversations are meaningful.",
-    "I don't fit into the labels of introvert or extrovert.",
-    "I choose authenticity over attention.",
-    "I value respect more than admiration.",
-    "I believe confidence doesn't need to be loud.",
-    "I don't chase validation. I build value.",
-    "I prefer meaningful conversations over crowded rooms.",
-    "My work speaks before I do.",
-];
+interface Skill {
+    name: string;
+    /** Key into the icon map in Skills.tsx. */
+    icon: string;
+    /** Proficiency from 0 to 1, drawn as a level bar. */
+    level: number;
+}
 
-export const SKILLS = [
-    { name: "React", level: 0.95 },
-    { name: "TypeScript", level: 0.9 },
-    { name: "Node.js", level: 0.88 },
-    { name: "Next.js", level: 0.85 },
-    { name: "Python", level: 0.8 },
-    { name: "AWS", level: 0.78 },
-    { name: "GraphQL", level: 0.75 },
-    { name: "PostgreSQL", level: 0.82 },
-    { name: "Docker", level: 0.76 },
-    { name: "System Design", level: 0.84 },
-    { name: "UI / UX", level: 0.8 },
-    { name: "CI / CD", level: 0.72 },
+interface SkillCategory {
+    name: string;
+    skills: Skill[];
+}
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+    {
+        name: "Frontend",
+        skills: [
+            { name: "React", icon: "react", level: 0.95 },
+            { name: "TypeScript", icon: "typescript", level: 0.9 },
+            { name: "Next.js", icon: "nextjs", level: 0.85 },
+            { name: "UI / UX", icon: "uiux", level: 0.8 },
+        ],
+    },
+    {
+        name: "Backend",
+        skills: [
+            { name: "Node.js", icon: "nodejs", level: 0.88 },
+            { name: "Python", icon: "python", level: 0.8 },
+            { name: "GraphQL", icon: "graphql", level: 0.75 },
+            { name: "PostgreSQL", icon: "postgresql", level: 0.82 },
+        ],
+    },
+    {
+        name: "Platform",
+        skills: [
+            { name: "AWS", icon: "aws", level: 0.78 },
+            { name: "Docker", icon: "docker", level: 0.76 },
+            { name: "CI / CD", icon: "cicd", level: 0.72 },
+            { name: "System Design", icon: "systemdesign", level: 0.84 },
+        ],
+    },
 ];
 
 interface Job {
@@ -149,46 +161,56 @@ export const EDUCATION = [
     },
 ];
 
-export const CERTIFICATIONS = [
+interface Certification {
+    title: string;
+    issuer: string;
+    type: "Certification" | "Course";
+    /** Omit when the completion year isn't on hand; the type still shows. */
+    year?: number;
+}
+
+export const CERTIFICATIONS: Certification[] = [
     {
         title: "AI, Data Science & Machine Learning using Python",
         issuer: "Ardent Computech Pvt. Ltd.",
-        year: "Certification",
+        type: "Certification",
     },
     {
         title: "Application Security – Vulnerability Assessment",
         issuer: "NASSCOM FutureSkills · MeitY",
-        year: "Certification",
+        type: "Certification",
     },
     {
         title: "'O' Level (IT)",
         issuer: "National Institute of Electronics & Information Technology",
-        year: "Certification",
+        type: "Certification",
     },
     {
         title: "SDLC Overview (Software Development Life Cycle)",
         issuer: "Professional Enhancement",
-        year: "Course",
+        type: "Course",
     },
     {
         title: "Cyber Security Awareness Training",
         issuer: "Professional Enhancement",
-        year: "2025",
+        type: "Course",
+        year: 2025,
     },
     {
         title: "Introduction to OpenAI & ChatGPT API for Developers",
         issuer: "Udemy",
-        year: "Course",
+        type: "Course",
     },
     {
         title: "Prompt Engineering for AI Bootcamp",
         issuer: "Udemy",
-        year: "2024",
+        type: "Course",
+        year: 2024,
     },
     {
         title: "Using ChatGPT & Generative AI for Content Creation",
         issuer: "Udemy",
-        year: "Course",
+        type: "Course",
     },
 ];
 

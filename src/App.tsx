@@ -6,7 +6,6 @@ import Navigation from "./components/Navigation";
 import LoadingScreen from "./components/LoadingScreen";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
-import Personality from "./sections/Personality";
 import Skills from "./sections/Skills";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
@@ -41,7 +40,6 @@ export default function App() {
       >
         <Hero ready={loaded} />
         <About />
-        <Personality />
         <Skills />
         <Experience />
         <Projects />

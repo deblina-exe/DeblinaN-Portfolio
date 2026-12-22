@@ -1,32 +1,67 @@
+import type { IconType } from "react-icons";
+import {
+    SiReact, SiTypescript, SiNextdotjs, SiNodedotjs, SiPython,
+    SiGraphql, SiPostgresql, SiDocker,
+} from "react-icons/si";
+import { FiCloud, FiRefreshCw, FiLayout, FiCpu } from "react-icons/fi";
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
-import { SKILLS } from "../constants/data";
-import { viewport } from "../animations/variants";
+import { SKILL_CATEGORIES } from "../constants/data";
+import { fadeUp, stagger, viewport } from "../animations/variants";
 import "./Skills.css";
 
-/** Interactive skill galaxy: floating glass orbs sized by proficiency. */
+const ICONS: Record<string, IconType> = {
+    react: SiReact,
+    typescript: SiTypescript,
+    nextjs: SiNextdotjs,
+    nodejs: SiNodedotjs,
+    python: SiPython,
+    graphql: SiGraphql,
+    postgresql: SiPostgresql,
+    docker: SiDocker,
+    aws: FiCloud,
+    cicd: FiRefreshCw,
+    uiux: FiLayout,
+    systemdesign: FiCpu,
+};
+
+/** Compact, categorized skill grid with level bars instead of loose floating orbs. */
 export default function Skills() {
     return (
         <section id="skills">
-            <SectionHeading eyebrow="Skills" title="An orbit of capabilities" />
-            <div className="orb-field">
-                {SKILLS.map((s, i) => {
-                    const size = 90 + s.level * 70;
-                    return (
+            <SectionHeading eyebrow="Skills" title="What I build with" />
+            <div className="skill-categories">
+                {SKILL_CATEGORIES.map((cat) => (
+                    <div key={cat.name} className="skill-category">
+                        <h3 className="skill-category-name">{cat.name}</h3>
                         <motion.div
-                            key={s.name}
-                            className="orb glass magnetic"
-                            style={{ width: size, height: size }}
-                            initial={{ opacity: 0, scale: 0 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
+                            className="skill-list"
+                            variants={stagger}
+                            initial="hidden"
+                            whileInView="visible"
                             viewport={viewport}
-                            transition={{ delay: i * 0.06, duration: 0.6 }}
-                            whileHover={{ scale: 1.12, boxShadow: "0 0 40px rgba(28,138,94,0.5)" }}
                         >
-                            <span>{s.name}</span>
+                            {cat.skills.map((s) => {
+                                const Icon = ICONS[s.icon];
+                                return (
+                                    <motion.div key={s.name} className="skill-row glass" variants={fadeUp}>
+                                        <Icon className="skill-icon" aria-hidden />
+                                        <span className="skill-name">{s.name}</span>
+                                        <div className="skill-bar" role="img" aria-label={`${s.name} proficiency ${Math.round(s.level * 100)}%`}>
+                                            <motion.div
+                                                className="skill-bar-fill"
+                                                initial={{ scaleX: 0 }}
+                                                whileInView={{ scaleX: s.level }}
+                                                viewport={viewport}
+                                                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                                            />
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
                         </motion.div>
-                    );
-                })}
+                    </div>
+                ))}
             </div>
         </section>
     );

@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
+import CardGrid from "../components/CardGrid";
 import { ABOUT_FACTS, PROFILE } from "../constants/data";
-import { fadeUp, stagger, viewport } from "../animations/variants";
+import { fadeUp, viewport } from "../animations/variants";
 
 /** Storytelling intro with animated fact cards. */
 export default function About() {
@@ -22,20 +23,16 @@ export default function About() {
                 intent: shipping things that feel inevitable.
             </motion.p>
 
-            <motion.div
-                className="grid grid-3"
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
-            >
-                {ABOUT_FACTS.map((f) => (
-                    <motion.div key={f.label} className="glass card" variants={fadeUp}>
+            <CardGrid
+                items={ABOUT_FACTS}
+                keyOf={(f) => f.label}
+                renderItem={(f) => (
+                    <motion.div className="glass card" variants={fadeUp}>
                         <div className="card-label">{f.label}</div>
                         <div className="card-value">{f.value}</div>
                     </motion.div>
-                ))}
-            </motion.div>
+                )}
+            />
         </section>
     );
 }

@@ -1,33 +1,27 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
+import CardGrid from "../components/CardGrid";
 import { CERTIFICATIONS } from "../constants/data";
-import { fadeUp, stagger, viewport } from "../animations/variants";
+import { fadeUp } from "../animations/variants";
 
 /** Certification cards. */
 export default function Certifications() {
     return (
         <section id="certifications">
             <SectionHeading eyebrow="Credentials" title="Certifications" />
-            <motion.div
-                className="grid grid-3"
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
-            >
-                {CERTIFICATIONS.map((c) => (
-                    <motion.div
-                        key={c.title}
-                        className="glass card"
-                        variants={fadeUp}
-                        whileHover={{ y: -6 }}
-                    >
-                        <div className="card-label gold">{c.year}</div>
+            <CardGrid
+                items={CERTIFICATIONS}
+                keyOf={(c) => c.title}
+                renderItem={(c) => (
+                    <motion.div className="glass card" variants={fadeUp} whileHover={{ y: -6 }}>
+                        <div className="card-label gold">
+                            {c.year ? `${c.type} · ${c.year}` : c.type}
+                        </div>
                         <div className="card-value">{c.title}</div>
                         <p className="muted">{c.issuer}</p>
                     </motion.div>
-                ))}
-            </motion.div>
+                )}
+            />
         </section>
     );
 }
