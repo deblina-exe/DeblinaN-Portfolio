@@ -8,14 +8,6 @@
     box-shadow: 0 0 40px rgba(28, 138, 94, 0.4);
 }
 
-.project-thumb {
-    height: 150px;
-    border-radius: 14px;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, var(--green-bottle), var(--green-emerald));
-    border: 1px solid var(--glass-border);
-}
-
 .project-card h3 {
     font-size: 1.3rem;
     margin-bottom: 0.5rem;

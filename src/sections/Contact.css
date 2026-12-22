@@ -57,3 +57,11 @@
 .contact-email button:hover {
     border-color: var(--green-soft);
 }
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+}

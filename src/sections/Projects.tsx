@@ -32,7 +32,6 @@ export default function Projects() {
                         onMouseMove={tilt}
                         onMouseLeave={reset}
                     >
-                        <div className="project-thumb" />
                         <h3>{p.title}</h3>
                         <p className="muted">{p.description}</p>
                         <div className="stack">

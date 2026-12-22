@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { FiLinkedin, FiGithub, FiInstagram, FiMail, FiDownload, FiCopy, FiCheck } from "react-icons/fi";
+import { FiLinkedin, FiGithub, FiInstagram, FiMail, FiDownload, FiCopy, FiCheck, FiFileText } from "react-icons/fi";
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
 import MagneticButton from "../components/MagneticButton";
+import { ResumeViewGate } from "../components/ResumeView";
 import { CONTACTS, EMAIL, RESUME_URL } from "../constants/data";
 import { fadeUp, stagger, viewport } from "../animations/variants";
 import "./Contact.css";
@@ -17,6 +18,7 @@ const ICONS: Record<string, React.ReactNode> = {
 /** Contact section with animated social icons, copyable email + resume download. */
 export default function Contact() {
     const [copied, setCopied] = useState(false);
+    const [resumeOpen, setResumeOpen] = useState(false);
 
     const copyEmail = async () => {
         try {
@@ -67,14 +69,27 @@ export default function Contact() {
                     {copied ? "Copied" : "Copy"}
                 </button>
             </motion.div>
-            {RESUME_URL && (
-                <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
-                    <MagneticButton href={RESUME_URL} download>
-                        <FiDownload style={{ verticalAlign: "-2px", marginRight: 8 }} />
-                        Download Résumé
+            <div className="resume-actions">
+                {RESUME_URL ? (
+                    <>
+                        <MagneticButton href={RESUME_URL} download>
+                            <FiDownload style={{ verticalAlign: "-2px", marginRight: 8 }} />
+                            Download Résumé
+                        </MagneticButton>
+                        <MagneticButton className="ghost" onClick={() => setResumeOpen(true)}>
+                            <FiFileText style={{ verticalAlign: "-2px", marginRight: 8 }} />
+                            Preview Résumé
+                        </MagneticButton>
+                    </>
+                ) : (
+                    <MagneticButton onClick={() => setResumeOpen(true)}>
+                        <FiFileText style={{ verticalAlign: "-2px", marginRight: 8 }} />
+                        View / Print Résumé
                     </MagneticButton>
-                </div>
-            )}
+                )}
+            </div>
+
+            <ResumeViewGate open={resumeOpen} onClose={() => setResumeOpen(false)} />
         </section>
     );
 }
