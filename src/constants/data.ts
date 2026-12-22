@@ -96,6 +96,10 @@ export const EXPERIENCE: Job[] = [
             "Architecting scalable full-stack systems end to end.",
             "Leading interface engineering with a focus on performance.",
             "Mentoring engineers and shaping technical direction.",
+            "Developing and maintaining a packaging-line software platform used in medicine manufacturing, building multiple modules end to end.",
+            "Building the frontend in React and backend services in Python with GraphQL APIs.",
+            "Reviewing pull requests to maintain code quality and consistency across the team.",
+            "Representing the team as a key speaker at manufacturing sites, presenting and demonstrating the application to stakeholders on location.",
         ],
     },
     {
